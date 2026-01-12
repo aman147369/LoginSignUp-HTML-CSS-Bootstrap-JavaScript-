@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq"
+        crossorigin="anonymous"></script>
+    <style>
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box {
+            margin-top: 50px;
+            border: 1px solid black;
+            border-radius: 8px;
+            background-color: #edebef;
+            padding: 15px;
+            width: 400px;
+            height: auto;
+        }
+
+        .box:hover {
+            box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.6);
+        }
+    </style>
+
+</head>
+
+<body onload="demo()">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="box">
+                    <h4 style="margin-top: 5px; margin-bottom: 25px; text-align: center;">Sign Up</h4>
+                    <form >
+                        <div class="mb-3">
+                            <label for="firstName" class="form-label">First Name</label>
+                            <input type="text" class="form-control" id="firstName" aria-describedby="emailHelp"
+                                placeholder="Enter your First Name" onkeyup="demo1()">
+                            <div id="help1" class="form-text"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="lastName" class="form-label">Last Name</label>
+                            <input type="text" class="form-control" id="lastName" aria-describedby="emailHelp"
+                                placeholder="Enter your Last Name" onkeyup="demo2()">
+                            <div id="help2" class="form-text"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="text" class="form-control" id="email" aria-describedby="emailHelp"
+                                placeholder="Enter your Email Address">
+                            <div id="help3" class="form-text"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="exampleInputPassword1" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="exampleInputPassword1"
+                                placeholder="Enter your password" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{5,7}" title="Password must contain digits, lowerCase letters, upperCase letters and length between {5-7} characters">
+                            <span><meter min="0" max="7" value="" id="mtr"></meter></span>
+                            <span id="txt"></span>
+                            <div id="help4" class="form-text"></div>
+
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Contact details</label>
+                            <input type="text" class="form-control" id="phone" aria-describedby="emailHelp"
+                                placeholder="Enter your Phone number">
+                            <div id="help5" class="form-text"></div>
+                        </div>
+
+                        <button type="button" class="btn btn-primary" style="width: 100%;" onclick="validate()">Sign
+                            In</button>
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        function demo() {
+            setTimeout(function () {
+                alert("Kindly fill your details");
+            }, 5000)
+        }
+        function demo1() {
+            let fname = document.getElementById("firstName").value;
+            document.getElementById("firstName").value = fname.toUpperCase();
+        }
+        function demo2() {
+            let lname = document.getElementById("lastName").value;
+            document.getElementById("lastName").value = lname.toUpperCase();
+        }
+
+
+        function validate() {
+
+
+            let pwd1 = document.getElementById("exampleInputPassword1").value;
+            let len3 = pwd1.length;
+            document.getElementById("mtr").value = len3;
+            if (len3 <= 3) {
+                document.getElementById("txt").innerHTML = "Low"
+            } else if (len3 > 3 && len3 <= 5) {
+                document.getElementById("txt").innerHTML = "Medium"
+            } else {
+                document.getElementById("txt").innerHTML = "Strong"
+            }
+            let fn = document.getElementById("firstName").value;
+            let ln = document.getElementById("lastName").value;
+            let em = document.getElementById("email").value;
+            let pwd = document.getElementById("exampleInputPassword1").value;
+            let len = pwd.length;
+            let ph = document.getElementById("phone").value;
+            let len2 = ph.length;
+            if (fn == "" && ln == "" && em == "" && pwd == "" && ph == "") {
+                document.getElementById("help1").innerText = "Please enter your First Name"
+                document.getElementById("firstName").style.border = "1px solid red";
+                document.getElementById("help2").innerText = "Please enter your Last Name"
+                document.getElementById("lastName").style.border = "1px solid red";
+                document.getElementById("help3").innerText = "Please enter your Email"
+                document.getElementById("email").style.border = "1px solid red";
+                document.getElementById("help4").innerText = "Please enter your password"
+                document.getElementById("exampleInputPassword1").style.border = "1px solid red";
+                document.getElementById("help5").innerText = "Please enter your contact details"
+                document.getElementById("phone").style.border = "1px solid red";
+            } else if (fn == "") {
+                document.getElementById("help1").innerText = "Please enter your First Name"
+                document.getElementById("firstName").style.border = "1px solid red";
+            } else if (ln == "") {
+                document.getElementById("help2").innerText = "Please enter your Last Name"
+                document.getElementById("lastName").style.border = "1px solid red";
+            } else if (em == "") {
+                document.getElementById("help3").innerText = "Please enter your Email"
+                document.getElementById("email").style.border = "1px solid red";
+            } else if (pwd == "") {
+                document.getElementById("help4").innerText = "Please enter your password"
+                document.getElementById("exampleInputPassword1").style.border = "1px solid red";
+            } else if (len != 7) {
+                document.getElementById("help4").innerText = "Please enter 7 character password"
+                document.getElementById("exampleInputPassword1").style.border = "1px solid red";
+            } else if (isNaN(ph)) {
+                document.getElementById("help5").innerText = "Enter only numerical digit"
+                document.getElementById("phone").style.border = "1px solid red";
+            } else if (len2 != 10) {
+                document.getElementById("help5").innerText = "Enter 10 digit contact number"
+                document.getElementById("phone").style.border = "1px solid red";
+            }
+            else {
+                alert("Signed in");
+            }
+
+
+        }
+    </script>
+</body>
+
+</html>
